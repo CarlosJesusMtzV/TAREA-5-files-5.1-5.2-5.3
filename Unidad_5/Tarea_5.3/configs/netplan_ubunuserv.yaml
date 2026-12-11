@@ -1,0 +1,18 @@
+# Configuracion consolidada de las 3 interfaces de ubunuserv
+network:
+  version: 2
+  ethernets:
+    ens33:
+      dhcp4: true
+      dhcp6: true
+      match:
+        macaddress: 00:0c:29:0b:7e:c6
+      set-name: ens33
+    ens37:
+      dhcp4: false
+      addresses:
+        - 192.168.50.10/24
+    ens38:
+      dhcp4: false
+      addresses:
+        - 192.168.1.190/24

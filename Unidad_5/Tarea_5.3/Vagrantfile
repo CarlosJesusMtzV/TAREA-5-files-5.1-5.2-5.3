@@ -1,0 +1,26 @@
+# -*- mode: ruby -*-
+# vi: set ft=ruby :
+# Tarea 5.3 - Replica IaC de la infraestructura integrada (ubunuserv)
+# Alumno: Carlos Jesus Martinez Villarreal
+
+Vagrant.configure("2") do |config|
+  config.vm.box = "bento/ubuntu-24.04"
+  config.vm.hostname = "ubunuserv-replica"
+
+  # Red interna corporativa (Host-Only) equivalente a VMnet1
+  config.vm.network "private_network", ip: "192.168.50.10"
+
+  # Red puente (Bridged) equivalente a ens38
+  config.vm.network "public_network", ip: "192.168.1.190", netmask: "255.255.255.0"
+
+  # Volumen compartido anfitrion-huesped
+  config.vm.synced_folder "./compartida_vmware", "/mnt/hgfs/Compartida_VMware", create: true
+
+  config.vm.provider "virtualbox" do |vb|
+    vb.name = "ubunuserv-replica"
+    vb.memory = "3072"
+    vb.cpus = 2
+  end
+
+  config.vm.provision "shell", path: "scripts/despliegue_integrado.sh"
+end
